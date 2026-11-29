@@ -17,8 +17,7 @@ RUN test -f /home/steam/hlds/engine_i486.so && \
     cp /home/steam/hlds/engine_i486.so /home/steam/hlds/engine_i486.so.orig && \
     cp /tmp/rehlds/engine_i486.so /home/steam/hlds/engine_i486.so && \
     rm -rf /tmp/rehlds /tmp/rehlds.zip
-# Run as the host's docker user instead of uid 1000, which is hp on the host, so /hp/hlds can be docker:docker
-# (push_to_docker.sh passes these from /hp/docker/.env)
+# Run as the host's docker user instead of uid 1000
 ARG DOCKER_UID=1001
 ARG DOCKER_GID=1001
 RUN groupmod -g $DOCKER_GID steam && \
